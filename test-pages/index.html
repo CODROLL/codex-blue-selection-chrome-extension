@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Codex Blue 扩展测试页</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header>
+      <div>
+        <p class="eyebrow">LOCAL TEST PAGE</p>
+        <h1>Codex Blue 扩展测试页</h1>
+        <p>用这个页面快速验证划词、主题识别、输入区域与 iframe。</p>
+      </div>
+      <button id="toggle-theme" type="button">切换深浅主题</button>
+    </header>
+
+    <main>
+      <section class="panel selection-test">
+        <h2>文字选区</h2>
+        <p>拖动选择这段文字。页面故意设置了红色高优先级选区，启用扩展后应被替换成 Codex 淡蓝色。</p>
+        <p tabindex="0">也可以聚焦此段，然后使用键盘组合键选择或全选页面内容。</p>
+      </section>
+
+      <section class="panel form-grid">
+        <h2>输入区域</h2>
+        <label>输入框 <input type="text" value="选择输入框里的这些文字"></label>
+        <label>文本域 <textarea rows="3">这里也应该出现淡蓝色选区。</textarea></label>
+        <div class="editable" contenteditable="true">这是可编辑区域，点击后选择其中的文字。</div>
+      </section>
+
+      <section class="panel">
+        <h2>长文本区域</h2>
+        <div class="scroller" tabindex="0">
+          <p>在滚动区域中选择这些文字，选区仍应保持淡蓝色。</p>
+          <p>这里放置了足够多的内容用于产生内部滚动。</p>
+          <p>继续选择不同段落，验证样式在长内容中保持一致。</p>
+          <p>继续滚动以查看滑块悬停状态。</p>
+          <p>最后一行测试内容。</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>iframe</h2>
+        <iframe src="iframe.html" title="扩展 iframe 测试"></iframe>
+      </section>
+    </main>
+
+    <div class="page-spacer">页面底部 · 用于验证长页面划词</div>
+    <script src="test.js"></script>
+  </body>
+</html>

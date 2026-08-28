@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Codex Blue 划词美化</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <img class="app-icon" src="../assets/icon-48.png" width="34" height="34" alt="">
+          <div>
+            <h1>Codex Blue</h1>
+            <p>淡蓝划词高亮</p>
+          </div>
+        </div>
+        <span class="status" id="status-pill"><i aria-hidden="true"></i>检测中</span>
+      </header>
+
+      <section class="site-panel" aria-labelledby="site-heading">
+        <div class="site-meta">
+          <span id="site-heading">当前网页</span>
+          <strong id="site-label">正在读取…</strong>
+        </div>
+        <button class="primary-action" id="site-enabled" type="button" disabled aria-pressed="false">
+          <span class="action-icon" aria-hidden="true">✓</span>
+          <span id="site-action-label">检测网页状态</span>
+        </button>
+        <p id="site-note">样式设置在所有启用的网站间共用。</p>
+      </section>
+
+      <details class="collapsible-panel feature-panel">
+        <summary>
+          <span class="summary-title"><span class="panel-icon" aria-hidden="true">A</span>划词设置</span>
+          <span class="summary-side"><b id="feature-summary-status">已开启</b><i aria-hidden="true"></i></span>
+        </summary>
+        <div class="setting-list">
+          <label class="setting-row">
+            <span class="setting-icon" aria-hidden="true">A</span>
+            <span class="setting-copy"><strong>淡蓝划词</strong><small>替换网页原有选区</small></span>
+            <input class="feature-toggle" type="checkbox" data-feature="selection" aria-label="淡蓝划词">
+          </label>
+        </div>
+      </details>
+
+      <details class="collapsible-panel color-panel">
+        <summary>
+          <span class="summary-title"><span class="panel-icon" aria-hidden="true">●</span>配色设置</span>
+          <span class="summary-side">自动适配深浅网页 <i aria-hidden="true"></i></span>
+        </summary>
+        <div class="color-content">
+          <div class="preview-grid" aria-label="划词效果预览">
+            <p class="preview preview-light" id="preview-light">浅色页面选区</p>
+            <p class="preview preview-dark" id="preview-dark">深色页面选区</p>
+          </div>
+          <div class="color-list">
+            <label class="color-row">
+              <span>浅色选区</span>
+              <span class="color-control">
+                <input type="color" data-color="selectionLight" aria-label="浅色选区颜色">
+                <input class="hex-input" type="text" data-hex="selectionLight" maxlength="7" spellcheck="false" aria-label="浅色选区十六进制颜色">
+              </span>
+            </label>
+            <label class="color-row">
+              <span>深色选区</span>
+              <span class="color-control">
+                <input type="color" data-color="selectionDark" aria-label="深色选区颜色">
+                <input class="hex-input" type="text" data-hex="selectionDark" maxlength="7" spellcheck="false" aria-label="深色选区十六进制颜色">
+              </span>
+            </label>
+          </div>
+        </div>
+      </details>
+
+      <footer>
+        <span>v1.1.0</span>
+        <button id="reset-style" type="button">恢复默认</button>
+      </footer>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <script src="../shared/settings.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

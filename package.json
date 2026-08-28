@@ -1,0 +1,11 @@
+{
+  "name": "codex-blue-selection-chrome-extension",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Soft blue text selection highlighter for Chrome and Edge",
+  "scripts": {
+    "test": "node --test tests/settings.test.js && node scripts/verify-extension.js",
+    "check": "node --check background.js && node --check shared/settings.js && node --check content/content.js && node --check popup/popup.js",
+    "serve": "node scripts/serve-test.js"
+  }
+}

@@ -1,0 +1,138 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  color: #1f3447;
+  background: #eef3f7;
+}
+
+:root.dark {
+  color-scheme: dark;
+  color: #e9f1f7;
+  background: #101923;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+*::selection {
+  color: #fff !important;
+  background: #e02747 !important;
+  text-shadow: 0 1px 0 #000 !important;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: inherit;
+  background: inherit;
+  transition: color 180ms ease, background 180ms ease;
+}
+
+header,
+main {
+  width: min(920px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 52px 0 26px;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+.eyebrow {
+  color: #5495d2;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+button,
+input,
+textarea,
+.editable {
+  padding: 10px 12px;
+  border: 1px solid #b9c8d5;
+  border-radius: 10px;
+  color: inherit;
+  background: color-mix(in srgb, Canvas 94%, #8bc5ff 6%);
+}
+
+button {
+  cursor: pointer;
+}
+
+main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.panel {
+  padding: 22px;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: 18px;
+  background: color-mix(in srgb, Canvas 88%, #8bc5ff 12%);
+  box-shadow: 0 12px 32px color-mix(in srgb, #10283d 10%, transparent);
+}
+
+.form-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.form-grid h2 {
+  margin-bottom: 0;
+}
+
+.form-grid > label {
+  display: grid;
+  gap: 6px;
+}
+
+.editable {
+  min-height: 48px;
+}
+
+.scroller {
+  overflow: auto;
+  max-height: 150px;
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  border-radius: 12px;
+}
+
+iframe {
+  width: 100%;
+  min-height: 160px;
+  border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  border-radius: 12px;
+}
+
+.page-spacer {
+  display: grid;
+  min-height: 70vh;
+  place-items: end center;
+  padding: 42px;
+  color: #7890a3;
+}
+
+@media (max-width: 700px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
